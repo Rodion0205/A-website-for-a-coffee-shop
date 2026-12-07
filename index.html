@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aroma Belle — кофейня в Усть-Каменогорске</title>
+<meta name="description" content="Кофейня Aroma Belle: свежеобжаренные зёрна, помол и варка на ваших глазах.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14100d; --bg2:#1d1612; --line:#33281f;
+  --text:#efe4d2; --muted:#b9ab95; --amber:#dcae6e; --amber-d:#b98a4c;
+  --font:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-weight:300;line-height:1.08;letter-spacing:-.02em}
+p{max-width:52ch}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);background:linear-gradient(#14100dcc,#14100d00)}
+.brand{font-weight:500;font-size:19px;text-decoration:none;letter-spacing:.01em}
+.nav ul{display:flex;gap:clamp(16px,3vw,36px);list-style:none}
+.nav a.l{text-decoration:none;color:var(--muted);font-size:15px;transition:color .2s}
+.nav a.l:hover{color:var(--text)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(.9)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#14100dcc 0%,#14100d00 65%),linear-gradient(0deg,var(--bg) 0%,#14100d00 40%)}
+.hero .in{position:relative;z-index:2;padding:0 var(--pad) clamp(56px,10vh,110px)}
+.hero h1{font-size:clamp(44px,8vw,112px);max-width:11ch}
+.hero p{margin-top:24px;font-size:clamp(17px,1.6vw,21px);color:var(--text);opacity:.85}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-block;padding:15px 28px;border-radius:999px;text-decoration:none;font-weight:500;font-size:16px;transition:background .2s,color .2s,border-color .2s}
+.btn.main{background:var(--amber);color:#1a120b}
+.btn.main:hover{background:#ecc388}
+.btn.ghost{border:1px solid #efe4d255;color:var(--text)}
+.btn.ghost:hover{border-color:var(--text)}
+.hint{position:absolute;z-index:2;right:var(--pad);bottom:clamp(56px,10vh,110px);color:var(--muted);font-size:14px;writing-mode:vertical-rl}
+.hint::after{content:"";display:block;width:1px;height:54px;background:var(--muted);margin:12px auto 0;transform-origin:top;animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* process */
+.process{position:relative;height:560vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#14100dee 0%,#14100d66 38%,#14100d00 65%),linear-gradient(90deg,#14100d99,#14100d00 60%)}
+.steps{position:absolute;z-index:2;left:var(--pad);bottom:clamp(48px,10vh,100px);right:var(--pad)}
+.step{position:absolute;left:0;bottom:0;max-width:560px;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.step.on{opacity:1;transform:none;pointer-events:auto}
+.step small{display:block;color:var(--amber);font-size:15px;margin-bottom:12px}
+.step h2{font-size:clamp(34px,5.2vw,68px);margin-bottom:18px}
+.step p{color:var(--text);opacity:.82}
+.rail{position:absolute;z-index:3;right:var(--pad);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:6px 0;font-size:14px;color:var(--muted);transition:color .3s}
+.rail button i{display:block;width:8px;height:8px;border-radius:50%;border:1px solid var(--muted);transition:all .3s}
+.rail button.on{color:var(--text)}
+.rail button.on i{background:var(--amber);border-color:var(--amber);transform:scale(1.35)}
+.rail button:focus-visible{outline:2px solid var(--amber);border-radius:6px}
+.bar{position:absolute;z-index:3;left:0;top:0;height:2px;background:var(--amber);width:0}
+
+/* sections */
+section.pg{padding:clamp(80px,13vw,170px) var(--pad)}
+.pg h2{font-size:clamp(36px,5.5vw,76px);margin-bottom:clamp(36px,5vw,64px)}
+.menu{background:var(--bg)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,96px)}
+.mgrid h3{font-size:22px;font-weight:500;color:var(--amber);margin-bottom:20px;letter-spacing:0}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item b{font-weight:500}
+.item span{color:var(--muted);font-size:15px;grid-column:1}
+.item em{font-style:normal;color:var(--text);grid-row:1;grid-column:2}
+.about{background:var(--bg2);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(32px,6vw,96px);align-items:start}
+.about h2{margin-bottom:0}
+.about p+p{margin-top:18px}
+.about p{color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:40px;color:var(--text)}
+.facts div{font-size:15px;color:var(--muted)}
+.facts b{display:block;font-size:26px;font-weight:300;color:var(--text)}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(32px,5vw,72px)}
+.contacts dl{display:grid;gap:26px;align-content:start}
+.contacts dt{color:var(--muted);font-size:15px}
+.contacts dd{font-size:21px}
+.contacts a{text-decoration:none;border-bottom:1px solid var(--amber-d)}
+.map{border-radius:18px;overflow:hidden;min-height:340px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;filter:invert(.92) hue-rotate(180deg) saturate(.5) brightness(.9)}
+footer{padding:32px var(--pad);color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:700px){
+  .nav ul li:nth-child(n+4){display:none}
+  .rail button span{display:none}
+  .hint{display:none}
+  .step{max-width:none;padding-right:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hint::after{animation:none}
+  .step{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top">Aroma Belle</a>
+  <ul>
+    <li><a class="l" href="#process">Как мы готовим</a></li>
+    <li><a class="l" href="#menu">Меню</a></li>
+    <li><a class="l" href="#about">О нас</a></li>
+    <li><a class="l" href="#contacts">Контакты</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <video id="hv" src="video/hero.mp4" poster="video/poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="in">
+    <h1>Кофе, который не торопят</h1>
+    <p>Обжариваем, мелем и варим сами. Устраивайтесь поудобнее, мы уже наливаем.</p>
+    <div class="cta">
+      <a class="btn main" href="#menu">Смотреть меню</a>
+      <a class="btn ghost" href="#process">Как мы готовим</a>
+    </div>
+  </div>
+  <div class="hint">листайте вниз</div>
+</header>
+
+<section class="process" id="process" aria-label="Как мы готовим кофе">
+  <div class="pin">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="bar" id="bar"></div>
+    <div class="steps" id="steps">
+      <div class="step"><small>Шаг 1 из 5</small><h2>Зёрна</h2><p>Всё начинается с сырья. Мы берём отборные зёрна небольших ферм и засыпаем их партиями, чтобы каждая была свежей.</p></div>
+      <div class="step"><small>Шаг 2 из 5</small><h2>Обжарка</h2><p>Жарим медленно, на небольшом ростере, и следим за каждой минутой. Так в зерне остаются шоколад, орех и лёгкая карамель.</p></div>
+      <div class="step"><small>Шаг 3 из 5</small><h2>Помол</h2><p>Мелем прямо перед приготовлением и под каждый способ заваривания. Аромат раскрывается за секунды.</p></div>
+      <div class="step"><small>Шаг 4 из 5</small><h2>Варка</h2><p>Гейзерная кофеварка не любит спешки. Огонь потише, и напиток получается плотным и мягким.</p></div>
+      <div class="step"><small>Шаг 5 из 5</small><h2>Ваша чашка</h2><p>Горячий кофе, апельсиновая долька и немного времени для себя. Заходите, поставим чайник и вам тоже.</p></div>
+    </div>
+    <nav class="rail" id="rail" aria-label="Этапы">
+      <button data-i="0"><span>Зёрна</span><i></i></button>
+      <button data-i="1"><span>Обжарка</span><i></i></button>
+      <button data-i="2"><span>Помол</span><i></i></button>
+      <button data-i="3"><span>Варка</span><i></i></button>
+      <button data-i="4"><span>Чашка</span><i></i></button>
+    </nav>
+  </div>
+</section>
+
+<section class="pg menu" id="menu">
+  <h2>Меню</h2>
+  <div class="mgrid">
+    <div>
+      <h3>Кофе</h3>
+      <div class="item"><b>Эспрессо</b><em>900 ₸</em><span>Двойной, насыщенный, с плотной кремой</span></div>
+      <div class="item"><b>Американо</b><em>1 100 ₸</em><span>Мягкий, на любимых зёрнах дня</span></div>
+      <div class="item"><b>Капучино</b><em>1 400 ₸</em><span>Нежная молочная пена и шоколадные ноты</span></div>
+      <div class="item"><b>Флэт уайт</b><em>1 500 ₸</em><span>Двойной эспрессо и бархатное молоко</span></div>
+      <div class="item"><b>Гейзерный кофе</b><em>1 600 ₸</em><span>Сварен на плите, подаётся с апельсиновой долькой</span></div>
+      <div class="item"><b>Раф апельсиновый</b><em>1 800 ₸</em><span>Сливки, цедра и каплю ванили</span></div>
+    </div>
+    <div>
+      <h3>К кофе</h3>
+      <div class="item"><b>Круассан с маслом</b><em>1 200 ₸</em><span>Выпекаем каждое утро</span></div>
+      <div class="item"><b>Чизкейк</b><em>1 700 ₸</em><span>Сливочный, с ягодным соусом</span></div>
+      <div class="item"><b>Брауни</b><em>1 300 ₸</em><span>Тёмный шоколад и грецкий орех</span></div>
+      <h3 style="margin-top:36px">С собой</h3>
+      <div class="item"><b>Зёрна нашей обжарки, 250 г</b><em>4 500 ₸</em><span>Можем смолоть под ваш способ заваривания</span></div>
+      <div class="item"><b>Дрип-пакеты, 5 шт.</b><em>3 200 ₸</em><span>Для работы и поездок</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg about" id="about">
+  <h2>О нас</h2>
+  <div>
+    <p>Aroma Belle начиналась с одного ростера и желания пить кофе, который пахнет так же хорошо, как на вкус. Сегодня это тихое место в центре города, где можно поработать, встретиться с друзьями или просто посидеть с чашкой.</p>
+    <p>Мы сами выбираем зёрна, обжариваем небольшими партиями и готовим при вас. Без спешки и без лишнего шума.</p>
+    <div class="facts">
+      <div><b>5</b>этапов от зерна до чашки</div>
+      <div><b>3 дня</b>максимум от обжарки до стойки</div>
+      <div><b>8–22</b>открыты каждый день</div>
+    </div>
+  </div>
+</section>
+
+<section class="pg contacts" id="contacts">
+  <div>
+    <h2>Контакты</h2>
+    <dl>
+      <div><dt>Адрес</dt><dd>г. Усть-Каменогорск, ул. Примерная, 1</dd></div>
+      <div><dt>Часы работы</dt><dd>Каждый день, с 8:00 до 22:00</dd></div>
+      <div><dt>Телефон</dt><dd><a href="tel:+77000000000">+7 (700) 000-00-00</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="#contacts">@aromabelle</a></dd></div>
+    </dl>
+  </div>
+  <div class="map">
+    <iframe title="Карта: Aroma Belle" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=82.6029%2C49.9149%2C82.6289%2C49.9269&amp;layer=mapnik&amp;marker=49.920963%2C82.615914"></iframe>
+  </div>
+</section>
+
+<footer>© 2026 Aroma Belle. Учебный проект для портфолио.</footer>
+
+<script>
+(function(){
+  var N=60, S=5;
+  var imgs=[], ready=0;
+  var pad=function(n){return String(n).padStart(3,'0')};
+  for(var s=0;s<S;s++){
+    imgs[s]=[];
+    for(var i=0;i<N;i++){
+      var im=new Image();
+      im.decoding='async';
+      im.src='frames/s'+(s+1)+'/'+pad(i+1)+'.webp';
+      imgs[s][i]=im;
+    }
+  }
+
+  var sec=document.getElementById('process');
+  var cv=document.getElementById('cv'), cx=cv.getContext('2d');
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  var dots=[].slice.call(document.querySelectorAll('#rail button'));
+  var bar=document.getElementById('bar');
+  var W=0,H=0,target=0,cur=0,last=-1,active=-1;
+
+  function resize(){
+    var d=Math.min(window.devicePixelRatio||1,1.5);
+    W=cv.clientWidth*d; H=cv.clientHeight*d;
+    cv.width=W; cv.height=H; last=-1; render(true);
+  }
+  function ok(im){return im && im.complete && im.naturalWidth>0}
+  function cover(im,a){
+    var r=Math.max(W/im.naturalWidth,H/im.naturalHeight);
+    var w=im.naturalWidth*r, h=im.naturalHeight*r;
+    cx.globalAlpha=a;
+    cx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+  }
+  // кадр stage s в позиции t (0..1), с плавным смешиванием соседних кадров
+  function drawStage(s,t,a){
+    var x=t*(N-1), i=Math.floor(x), f=x-i;
+    var A=imgs[s][i], B=imgs[s][Math.min(N-1,i+1)];
+    if(ok(A)) cover(A,a);
+    else { // ближайший загруженный
+      for(var k=i;k>=0;k--) if(ok(imgs[s][k])){cover(imgs[s][k],a);break;}
+    }
+    if(f>0.01 && ok(B)) cover(B,a*f);
+  }
+  function render(force){
+    if(!force && Math.abs(cur-last)<0.0004) return;
+    last=cur;
+    var s=Math.min(S-1,Math.floor(cur)), t=Math.min(1,cur-s);
+    cx.globalCompositeOperation='source-over';
+    cx.fillStyle='#000'; cx.fillRect(0,0,W,H);
+    drawStage(s,t,1);
+    if(s<S-1 && t>0.9){ // переход к следующему видео
+      var b=(t-0.9)/0.1;
+      drawStage(s+1,0,b*b*(3-2*b));
+    }
+    cx.globalAlpha=1;
+    if(s!==active){
+      active=s;
+      steps.forEach(function(e,i){e.classList.toggle('on',i===s)});
+      dots.forEach(function(e,i){e.classList.toggle('on',i===s)});
+    }
+  }
+  function measure(){
+    var r=sec.getBoundingClientRect();
+    var total=sec.offsetHeight-window.innerHeight;
+    var p=Math.min(1,Math.max(0,-r.top/total));
+    target=p*S;
+    bar.style.width=(p*100)+'%';
+  }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function loop(){
+    measure();
+    cur+=(target-cur)*(reduce?1:0.14);
+    if(Math.abs(target-cur)<0.0006) cur=target;
+    render(false);
+    requestAnimationFrame(loop);
+  }
+  dots.forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.dataset.i, total=sec.offsetHeight-window.innerHeight;
+      var y=sec.offsetTop+total*((i+0.35)/S);
+      window.scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+    });
+  });
+  window.addEventListener('resize',resize);
+  // перерисовка по мере загрузки кадров
+  var tick=setInterval(function(){last=-1; if(imgs[S-1][N-1].complete) clearInterval(tick);},400);
+  resize(); loop();
+
+  // видео в hero: пауза при reduced motion и когда оно вне экрана
+  var hv=document.getElementById('hv');
+  if(reduce){hv.pause();hv.removeAttribute('autoplay');}
+  else if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){e[0].isIntersecting?hv.play().catch(function(){}):hv.pause()}).observe(hv);
+  }
+})();
+</script>
+</body>
+</html>
